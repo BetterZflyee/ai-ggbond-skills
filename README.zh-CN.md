@@ -581,6 +581,7 @@ hermes skills list | grep publish-to-x
 
 | 日期 | 里程碑 |
 |:---|:---|
+| 2026-12-01 | `agd-html-presentation` 2.4.0：新增 `--engine three` 电影级 Three.js 底座（4x MSAA 离屏目标、程序 PMREM 环境反射、GPU 顶点着色器实例化、静止帧 Pass 旁路与 EMA 动态降级）、真实节拍时长状态机与 3.5× 连击加速、交互悬停微胶囊与触摸横滑翻页、隐形演讲运营套件（`O/N/P/A/./?/#hash`），并在验收脚本补齐停留活度与单场 Draw Calls（`<= 80`）门禁（Three.js 54 项 + WebGL2 51 项全部通过）。 |
 | 2026-11-27 | `agd-html-presentation` 2.3.2：新增原创“小摄影机导演”卡通图标，配置技能大小图标入口，运行代码保持不变。 |
 | 2026-11-27 | 新增 `agd-html-presentation` 2.3.1：交互音画HTML、可复用程序声景，49项浏览器检查与7项构建契约检查通过。 |
 | 2026-11-20 | `ai-ggbond-sticker-writer` v3 + 新增 `ai-ggbond-wechat-layout` v2.1：杂志默认、图片核对与页序、语义组件复用、手机预览、原生 `newspic` 发布适配和备份安装。本地测试通过；实际生图、微信账号与真机验收单独记录。 |

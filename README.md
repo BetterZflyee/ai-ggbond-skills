@@ -619,6 +619,7 @@ hermes skills list | grep publish-to-x
 
 | Date | Milestone |
 |:---|:---|
+| 2026-12-01 | `agd-html-presentation` 2.4.0: added `--engine three` cinema renderer (`samples: 4` MSAA, PMREM IBL, GPU vertex-shader instancing, idle pass bypass, EMA adaptive resolution), real beat-duration state machine with 3.5x click fast-forward, hover micro-feedback, mobile touch swipe, on-demand presenter suite (`O/N/P/A/./?/#hash`), plus hold-liveness and draw-call budget (`<= 80`) Playwright checks (54 Three.js + 51 WebGL2 checks passed). |
 | 2026-11-27 | `agd-html-presentation` 2.3.2: added an original cartoon camera-director icon and configured both skill icon entries; runtime unchanged. |
 | 2026-11-27 | Added `agd-html-presentation` 2.3.1: interactive audiovisual HTML, reusable procedural sound, 49 browser checks and 7 build-contract checks. |
 | 2026-11-20 | `ai-ggbond-sticker-writer` v3 + new `ai-ggbond-wechat-layout` v2.1: editorial magazine default, image review and ordering, semantic article reuse, mobile previews, native `newspic` publishing adapter and backed-up local installation. Local tests pass; real image generation and WeChat account verification remain separate. |

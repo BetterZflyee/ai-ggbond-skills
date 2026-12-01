@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>__TOPIC_HTML__</title><style>
+:root{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;color:#f4f1ea;background:#070c12;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;overflow:hidden}[hidden]{display:none!important}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity .4s}
+body.ready #stage{opacity:1}#stage:focus{outline:none}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#03081066,transparent 48%),linear-gradient(0deg,#03081088,transparent 30%)}
+#caption{position:fixed;left:6.5vw;top:18%;max-width:46vw;pointer-events:none;text-shadow:0 3px 22px #0009;transition:opacity .25s}
+#headline{white-space:pre-line;font-size:clamp(36px,4.8vw,78px);font-weight:500;line-height:1.18;letter-spacing:-.03em;margin:0}
+#subline{font-size:clamp(15px,1.4vw,22px);line-height:1.7;margin-top:20px;color:#dce4ec;max-width:28em}
+#caption.compact{top:auto;bottom:11%}#caption.compact #headline{font-size:clamp(26px,2.9vw,44px);white-space:normal}#caption.compact #subline{margin-top:12px}
+#progress-line{position:fixed;left:0;bottom:0;height:2px;width:0;background:rgba(255,255,255,.32);pointer-events:none;transition:width .35s,opacity .4s}
+#progress-badge{position:fixed;right:4vw;bottom:3.2vh;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(244,241,234,.45);pointer-events:none;transition:opacity .45s}
+body.idle #progress-line,body.idle #progress-badge{opacity:.2}
+#micro-pill{position:fixed;padding:5px 11px;border-radius:999px;background:rgba(12,18,26,.78);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);font-size:12px;color:#f4f1ea;pointer-events:none;transition:opacity .2s;z-index:5}
+#loader{position:fixed;inset:0;display:grid;place-content:center;gap:14px;background:#070c12;z-index:10;text-align:center}
+#loader p{margin:0;font-size:14px;color:#b8c4d2;letter-spacing:.04em}
+#loader .bar{width:180px;height:2px;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
+#load-bar{display:block;height:100%;width:0;background:#e6eef8;transition:width .2s}
+.agd-toast{position:fixed;left:50%;bottom:7vh;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(15,21,29,.86);border:1px solid rgba(255,255,255,.14);font-size:13px;pointer-events:none;transition:opacity .35s;z-index:30}
+.agd-notes{position:fixed;right:4vw;bottom:8vh;width:min(420px,88vw);padding:18px 20px;border-radius:12px;background:rgba(12,17,24,.9);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);z-index:25}
+.agd-notes p{margin:0 0 10px;font-size:15px;line-height:1.65;color:#eef2f7}.agd-notes .meta{font-size:12px;color:#93a1b2}
+.agd-over{position:fixed;inset:0;background:rgba(7,12,18,.92);backdrop-filter:blur(14px);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:8vh 8vw;align-content:center;z-index:26}
+.agd-over button{font:inherit;color:#f4f1ea;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:24px 18px;text-align:left;cursor:pointer}
+.agd-over button[aria-current="true"]{border-color:#7ad8e6;background:rgba(122,216,230,.12)}
+.agd-help{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(12,17,24,.94);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:22px 26px;display:grid;grid-template-columns:auto auto;gap:10px 28px;font-size:14px;z-index:28}
+.agd-help b{font-weight:500;color:#fff}.agd-help span{color:#9aa8b8}
+#error{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#070c12;z-index:30}
+#error-message{font-size:15px;color:#b7c4d0}#retry{font:inherit;color:inherit;border:1px solid #ffffff40;background:transparent;padding:10px 24px;margin:14px auto;border-radius:6px;cursor:pointer}
+@media(max-width:640px){#caption{left:22px;right:22px;top:16%;max-width:none}#headline{font-size:clamp(32px,9vw,48px)}#subline{font-size:15px}#caption.compact{bottom:9%;top:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="stage" tabindex="0" aria-label="__TOPIC_HTML__，交互动画"></canvas>
+<div id="shade"></div>
+<div id="caption"><h1 id="headline">__TOPIC_HTML__</h1><p id="subline"></p></div>
+<div id="progress-line"></div><div id="progress-badge"></div>
+<div id="micro-pill" hidden></div>
+<div id="loader"><p>正在准备空间</p><div class="bar"><i id="load-bar"></i></div></div>
+<section id="error" role="alert" hidden><p id="error-message"></p></section>
+<script id="agd-audio-runtime">__AUDIO_RUNTIME__</script>
+<script>__BUNDLE__</script>
+</body></html>

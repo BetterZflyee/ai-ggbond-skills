@@ -2,54 +2,60 @@
 
 <img src="assets/agd-html-presentation-icon.png" alt="可爱的小摄影机导演，投出可交互的音画场景" width="180">
 
-**版本：2.3.2**。只给主题，自主完成场景因果衔接、镜头光影、极简交互和声音匹配，交付可离线打开的独立 HTML 与可编辑工程。
+**版本：2.4.0**。只给主题，自主完成场景因果衔接、镜头光影、极简直接交互、隐形演讲套件与状态声景，交付可离线打开的独立 HTML 与可编辑工程。
 
-[技能指令](SKILL.md) · [制作与验收标准](references/production-and-acceptance.md) · [下载 2.3.2 技能包](https://github.com/BetterZflyee/ai-ggbond-skills/releases/tag/agd-html-presentation-v2.3.2)
+[技能指令](SKILL.md) · [制作与验收标准](references/production-and-acceptance.md) · [下载 2.4.0 技能包](https://github.com/BetterZflyee/ai-ggbond-skills/releases/tag/agd-html-presentation-v2.4.0)
 
 ## 默认标准
 
 - 内容按场景因果递进，主体、空间与观察尺度随解释任务变化。
-- 平滑镜头、真实材质与光照，双场实时渲染并连续交接。
-- 鼠标探索和内容对象直接操作；页面保留主题内容，默认无箭头、教程、HUD 或播放器。
-- 声景、动作音和转场音共享画面状态。首次点击或有效按键启用声音，M 静音/恢复。
-- 交付带版本的单文件 HTML、工程、来源/素材账本、预览、同源试听和验收记录。
+- **双引擎起点**：原生 Three.js 电影级底座（`--engine three`，内置 `samples: 4` MSAA、PMREM 程序环境反射、GPU 顶点着色器实例化、静止帧 Pass 旁路与 EMA 动态降级）与全屏 WebGL2 Raymarching 起点（`--engine interactive`）。
+- **真实节拍推进**：每个节拍具备独立 `dur / delay / hold / notes` 并与永续 `envTime` 解耦，停留时画面保持呼吸微动；过渡期间连击平滑 `3.5×` 提速收敛，不锁死用户输入。
+- **零常驻干扰 + 可发现交互 + 隐形演讲套件**：默认画面无常驻箭头/教程/HUD/播放器，悬停交互体切换光标并浮出自动淡出的微参数胶囊，支持触摸屏横滑翻页；按 `O` 章节总览、`N` 讲者备注、`P` 双屏提词窗、`A` 自动播放、`.`/`B` 黑屏、`?` 快捷键、`M` 静音、`R` 视角复位，并同步 URL `#scene-beat` 哈希直达。
+- 声景、动作音和转场音共享画面状态，首次点击或有效按键解锁；交付带版本单文件 HTML、可编辑工程、素材账本、预览、同源试听与验收记录。
 
 ## 安装与使用
 
 将本目录完整放入支持 Agent Skills 的宿主技能目录。例如，在已克隆本仓库的根目录执行：
 
 ```bash
-mkdir -p ~/.codex/skills
+mkdir -p ~/.agents/skills ~/.codex/skills
+ln -s "$PWD/skills/agd-html-presentation" ~/.agents/skills/agd-html-presentation
 ln -s "$PWD/skills/agd-html-presentation" ~/.codex/skills/agd-html-presentation
 ```
 
-已有同名入口时保留它，按本机安装方式更新。之后调用技能并给主题即可：
+之后调用技能并给主题即可：
 
 > 使用 agd-html-presentation，以“一滴水如何进入城市”为主题，完整生成一版。
 
-模型自行完成研究、导演卡、素材与声音生成、代码实现、真实操作验收和交付。生成规模、场景数量与视觉语言按主题决定。
-
-## 代码起点与依赖
-
-初始化与构建只需 Python 3 标准库。成品浏览器需支持 WebGL2 和 WebAudio；起点自带程序视觉和可配置声音模块。
+## 代码起点与构建
 
 ```bash
-python3 scripts/deck.py init --topic "主题" --project /path/to/project
+# Three.js 三维空间/产品/系统演示（需本地安装 three 与 esbuild）
+python3 scripts/deck.py init --engine three --topic "主题" --project /path/to/project
+npm install --prefix /path/to/project/.deps three esbuild
+python3 scripts/deck.py build --project /path/to/project --output /path/to/project/presentation-V1.0.html
+
+# 全屏 WebGL2 着色器世界（仅需 Python 3 标准库）
+python3 scripts/deck.py init --engine interactive --topic "主题" --project /path/to/project
 python3 scripts/deck.py build --project /path/to/project --output /path/to/project/presentation-V1.0.html
 ```
 
-起点展示海面/矿物世界与接口。正式作品按主题重新设计场景、镜头、素材、声音和交互。工程中的 `interactive-audio.js` 可编辑，构建时重新内联入 HTML；成品运行无需网络下载该文件。
-
-自动验收另需 Node.js、Playwright 和 Google Chrome。脚本以 `channel: 'chrome'` 运行，可用 `--playwright-module` 指定已有 Playwright 模块。
+## 自动验收
 
 ```bash
+# Three.js 起点烟测（含 Draw Calls 预算 <= 80、停留活度、O/Esc 隐形总览与音频输出）
+node scripts/verify-interactive.cjs /path/to/project/presentation-V1.0.html \
+  --out /path/to/new-verification --three-starter \
+  --playwright-module /path/to/node_modules/playwright
+
+# WebGL2 起点烟测
 node scripts/verify-interactive.cjs /path/to/project/presentation-V1.0.html \
   --out /path/to/new-verification --starter \
   --playwright-module /path/to/node_modules/playwright
 ```
 
-`--starter`用于起点烟测。正式作品需提供自己的 `--interaction-script` 和 `--audio-check-script`，按[接口说明](references/interactive-api.md)核对真实内容和声音；缺少证据记为 partial。用户明确静音时可记录 `--silent-reason`。
+## 本版验证（v2.4.0）
 
-## 本版验证
-
-默认起点通过49项独立浏览器检查，覆盖真实拖动、声音实际输出、M静音恢复、场景与参数响应、快速改向、同源离线PCM、后台处理、窄屏和错误日志；另通过7项构建契约检查。运行检查与正式作品的内容、连续画面审看、主观听审分别记录。
+- **Three.js 起点（`--three-starter`）**：54 / 54 项 Playwright 真实浏览器检查通过，5 拍实测全部为 `calls: 12`、`geometries: 11`、`msaaSamples: 4`、`glError: 0`。
+- **WebGL2 起点（`--starter`）**：51 / 51 项 Playwright 真实浏览器检查通过，覆盖停留活度、真实悬停/拖动、隐形总览 `O/Esc`、声音解锁与静音恢复、快速往返、同源离线 PCM、后台暂停与窄屏验证。
