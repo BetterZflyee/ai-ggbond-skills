@@ -396,11 +396,9 @@ Push articles to WeChat Official Account drafts.
 
 ### ai-ggbond-sticker-writer
 
-Convert articles or key points into social-ready image cards (Xiaohongshu-style).
+Create WeChat Official Account **image messages (贴图)**, not articles: source-checked short copy, cover-first ordered image sets, original photos, and a default 7–8 page reading sequence.
 
-**Pipeline**: Input content → auto-summarize → title generation → Markdown layout → AI image generation
-
-**Formats**: Knowledge cards, checklists, comparison charts, step diagrams, opinion cards
+**Pipeline**: source → first item / related items → one narrative thread → 1080×1440 images → image set; article body is not created by default.
 
 ### ai-ggbond-poster-portrait
 
@@ -619,6 +617,7 @@ hermes skills list | grep publish-to-x
 
 | Date | Milestone |
 |:---|:---|
+| 2026-12-02 | `ai-ggbond-sticker-writer` v3.0.4: separated WeChat image messages (贴图) from articles; added the morning-brief/ranking → sticker reference (first item + related items → one thread); declarative-copy rule, banned antithesis/questions, original-photo covers, and full removal/re-numbering when a cover is rejected. |
 | 2026-12-01 | `agd-html-presentation` 2.4.0: added `--engine three` cinema renderer (`samples: 4` MSAA, PMREM IBL, GPU vertex-shader instancing, idle pass bypass, EMA adaptive resolution), real beat-duration state machine with 3.5x click fast-forward, hover micro-feedback, mobile touch swipe, on-demand presenter suite (`O/N/P/A/./?/#hash`), plus hold-liveness and draw-call budget (`<= 80`) Playwright checks (54 Three.js + 51 WebGL2 checks passed). |
 | 2026-11-27 | `agd-html-presentation` 2.3.2: added an original cartoon camera-director icon and configured both skill icon entries; runtime unchanged. |
 | 2026-11-27 | Added `agd-html-presentation` 2.3.1: interactive audiovisual HTML, reusable procedural sound, 49 browser checks and 7 build-contract checks. |
